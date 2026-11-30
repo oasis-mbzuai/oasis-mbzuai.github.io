@@ -3,15 +3,23 @@ layout: default
 title: Home
 ---
 
-<section class="hero">
+<section class="hero hero-home">
   <div class="wrap">
+    <a class="pill" href="{{ '/join/' | relative_url }}">
+      Hiring PhD students &amp; postdocs &middot; AI Security / Safety
+      <span aria-hidden="true">&rarr;</span>
+    </a>
     <p class="expansion">Oracles &middot; Assurance &middot; Safety for Intelligent Systems</p>
-    <h1>Agents are the new software.</h1>
+    <h1>Agents are the <span class="grad">new software.</span></h1>
     <p class="lede">
       Software used to be written line by line by people. Increasingly it is
       written, and run, by AI agents. OASIS studies them as a new kind of
       software: how they behave, how to build better ones, and how to know the
       code they produce is correct.
+    </p>
+    <p class="hero-cta">
+      <a class="btn btn-primary" href="{{ '/research/' | relative_url }}">Explore our research <span aria-hidden="true">&rarr;</span></a>
+      <a class="btn" href="{{ '/join/' | relative_url }}">Join us</a>
     </p>
   </div>
 </section>
