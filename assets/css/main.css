@@ -93,6 +93,7 @@ a:hover { text-decoration-thickness: 2px; }
   color: var(--ink); text-decoration: none;
 }
 .brand-mark { color: var(--water); display: flex; }
+.brand-sun { fill: var(--sun); }
 .brand-text { display: flex; align-items: baseline; gap: .45rem; }
 .brand-text strong {
   font-family: var(--sans);
