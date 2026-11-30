@@ -13,26 +13,29 @@ title: Home
       software: how they behave, how to build better ones, and how to know the
       code they produce is correct.
     </p>
-    <p class="motto">{{ site.tagline }}</p>
   </div>
 </section>
 
 <section class="section section-alt">
   <div class="wrap lead-row reveal">
-    <p class="side">The premise</p>
+    <p class="side">Opening</p>
     <div>
       <p>
-        Code is not correct because an agent wrote it. A system that reports
-        its own success is not evidence of anything.
+        <strong>PhD / Postdoc opening: AI Security / Safety.</strong>
+        Backgrounds in trustworthy AI, software engineering or systems are all
+        welcome; formal verification experience is a plus.
+        <a href="{{ '/join/' | relative_url }}">How to apply &rarr;</a>
       </p>
-      <p>
-        What we look for instead is something a sceptic could check: a
-        counterexample, a proof, a trace that replays. We build the tools that
-        produce those, and we try hard to break our own.
-      </p>
-      <p class="small muted">
-        In a desert, the useful skill is telling water from the appearance of water.
-      </p>
+    </div>
+  </div>
+  <div class="wrap lead-row reveal" style="margin-top:2rem">
+    <p class="side">News</p>
+    <div>
+      <ul class="news">
+        {% for item in site.data.news limit: 5 %}
+        <li><span class="news-date">{{ item.date }}</span> {{ item.text }}</li>
+        {% endfor %}
+      </ul>
     </div>
   </div>
 </section>
@@ -53,19 +56,6 @@ title: Home
       <a href="{{ '/research/' | relative_url }}">More on each &rarr;</a> &middot;
       <a href="{{ '/publications/' | relative_url }}">Selected publications &rarr;</a>
     </p>
-  </div>
-</section>
-
-<section class="section section-alt">
-  <div class="wrap lead-row reveal">
-    <p class="side">News</p>
-    <div>
-      <ul class="news">
-        {% for item in site.data.news limit: 5 %}
-        <li><span class="news-date">{{ item.date }}</span> {{ item.text }}</li>
-        {% endfor %}
-      </ul>
-    </div>
   </div>
 </section>
 
