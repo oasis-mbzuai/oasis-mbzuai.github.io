@@ -10,7 +10,7 @@ title: Home
       <span aria-hidden="true">&rarr;</span>
     </a>
     <p class="expansion">Oracles &middot; Assurance &middot; Safety for Intelligent Systems</p>
-    <h1>Agents are the <span class="grad">new software.</span></h1>
+    <h1>Agents are the <span class="grad type">new software.</span></h1>
     <p class="lede">
       Software used to be written line by line by people. Increasingly it is
       written, and run, by AI agents. OASIS studies them as a new kind of
@@ -23,6 +23,32 @@ title: Home
     </p>
   </div>
 </section>
+
+<script>
+/* Types the second line of the headline once, on load. The full text is in
+   the markup, so without this script the headline is simply there. */
+(() => {
+  const el = document.querySelector(".type");
+  if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const text = el.textContent;
+  const typed = document.createElement("span");
+  const rest = document.createElement("span");
+  typed.className = "typed"; rest.className = "untyped";
+  typed.setAttribute("aria-hidden", "true"); rest.setAttribute("aria-hidden", "true");
+  rest.textContent = text;
+  el.setAttribute("aria-label", text);
+  el.textContent = ""; el.append(typed, rest);
+  let i = 0;
+  const tick = () => {
+    i += 1;
+    typed.textContent = text.slice(0, i);
+    rest.textContent = text.slice(i);
+    if (i < text.length) setTimeout(tick, 55 + Math.random() * 60);
+    else typed.classList.add("done");
+  };
+  setTimeout(tick, 650);
+})();
+</script>
 
 <section class="section section-alt">
   <div class="wrap lead-row reveal">

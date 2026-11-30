@@ -329,3 +329,68 @@ ul.news li:last-child { border-bottom: 0; }
 .btn:hover { border-color: var(--water); color: var(--water); }
 .btn-primary { background: var(--water); border-color: var(--water); color: var(--bg); }
 .btn-primary:hover { color: var(--bg); background: color-mix(in srgb, var(--water) 88%, var(--ink)); }
+
+/* ---------- movement ----------
+   Everything here moves the content itself: it arrives, it follows the
+   scroll, it carries across page changes. Nothing loops in the background.
+   All of it is switched off for visitors who ask for reduced motion. */
+
+.untyped { visibility: hidden; }
+.typed { position: relative; }
+.typed::after {                         /* caret */
+  content: ""; position: absolute; left: 100%; bottom: .12em;
+  width: .055em; height: .82em; margin-left: .06em; background: currentColor;
+}
+.typed.done::after { animation: oasis-caret .9s steps(1) 4 forwards; }
+@keyframes oasis-caret { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 0; } }
+
+@keyframes oasis-rise-far {
+  from { opacity: 0; transform: translateY(var(--dy, 26px)); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes oasis-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* the top of every page arrives in sequence */
+  .hero .wrap > * { animation: oasis-rise-far .7s cubic-bezier(.2,.7,.2,1) both; }
+  .hero .wrap > :nth-child(2) { animation-delay: .07s; }
+  .hero .wrap > :nth-child(3) { animation-delay: .14s; }
+  .hero .wrap > :nth-child(4) { animation-delay: .22s; }
+  .hero .wrap > :nth-child(5) { animation-delay: .3s; }
+
+  /* cards and news rows come in one after another */
+  .grid > .card, ul.news > li, ol.pubs > li, .person {
+    animation: oasis-rise-far .6s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .grid > .card:nth-child(2), ul.news > li:nth-child(2) { animation-delay: .08s; --dy: 38px; }
+  .grid > .card:nth-child(3), ul.news > li:nth-child(3) { animation-delay: .16s; --dy: 50px; }
+  .grid > .card:nth-child(n+4), ul.news > li:nth-child(n+4) { animation-delay: .24s; --dy: 62px; }
+
+  @supports (animation-timeline: view()) {
+    .grid > .card, ul.news > li, ol.pubs > li, .person {
+      animation-timeline: view(); animation-range: entry 0% entry 70%;
+      animation-duration: auto; animation-delay: 0s;
+    }
+    /* a reading-progress line under the header */
+    body::before {
+      content: ""; position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 6;
+      background: var(--water); transform-origin: 0 50%;
+      animation: oasis-grow linear both; animation-timeline: scroll(root);
+    }
+  }
+
+  .btn span, .pill span { transition: transform .18s ease; }
+  .btn span, .pill span { display: inline-block; }
+  .btn:hover span, .pill:hover span { transform: translateX(4px); }
+  .btn, .pill { transition: transform .18s ease, border-color .18s ease, color .18s ease, background .18s ease; }
+  .btn:hover { transform: translateY(-2px); }
+
+  /* moving between pages: the header stays, the page slides in */
+  @view-transition { navigation: auto; }
+  .site-head { view-transition-name: site-head; }
+  ::view-transition-old(root) { animation: oasis-out .16s ease both; }
+  ::view-transition-new(root) { animation: oasis-rise-far .34s cubic-bezier(.2,.7,.2,1) both; }
+}
+@keyframes oasis-out { to { opacity: 0; transform: translateY(-8px); } }
