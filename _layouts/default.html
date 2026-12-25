@@ -20,6 +20,11 @@
 <meta property="og:image:alt" content="OASIS @ MBZUAI — Oracles, Assurance, and Safety for Intelligent Systems">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{{ '/assets/img/og-card-v2.png' | absolute_url }}">
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
 </head>
@@ -47,6 +52,7 @@
       {% assign nav = site.data.nav %}
       {% for item in nav %}
         <a href="{{ item.url | relative_url }}"
+           {% if item.cta %}class="nav-cta"{% endif %}
            {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.name }}</a>
       {% endfor %}
     </nav>
@@ -58,15 +64,29 @@
 </main>
 
 <footer class="site-foot">
-  <div class="wrap foot-inner">
-    <div>
-      <p class="foot-name">{{ site.full_name }}</p>
-      <p class="muted">{{ site.institution }} &middot; {{ site.contact.location }}</p>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-pitch">
+        <h2>{{ site.tagline }}</h2>
+        <p>
+          We are looking for motivated students to work on autonomous agents,
+          software engineering, formal methods and security.
+        </p>
+        <p class="foot-cta">
+          <a class="btn btn-primary" href="{{ '/join/' | relative_url }}">Join us <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-mono" href="{{ site.contact.github }}">{{ site.contact.github | remove: "https://" }}</a>
+        </p>
+      </div>
+      <div class="foot-side">
+        <p class="eyebrow">Contact</p>
+        <p><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>
+        <p class="foot-mono">{{ site.contact.location }}</p>
+        <p class="foot-mono"><a href="https://scholar.google.com/citations?user=Qbb5pBUAAAAJ&amp;hl=en">Google Scholar &rarr;</a></p>
+      </div>
     </div>
-    <div class="foot-links">
-      <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>
-      <a href="{{ site.contact.github }}">GitHub</a>
-      <a href="https://scholar.google.com/citations?user=Qbb5pBUAAAAJ&amp;hl=en">Google Scholar</a>
+    <div class="foot-bottom">
+      <span>{{ site.short_name }} &middot; {{ site.full_name }}</span>
+      <span>{{ site.institution }}</span>
     </div>
   </div>
 </footer>

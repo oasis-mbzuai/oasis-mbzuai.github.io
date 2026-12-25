@@ -6,68 +6,74 @@ title: Home
 <section class="hero hero-home">
   <div class="wrap">
     <a class="pill" href="{{ '/join/' | relative_url }}">
+      <span class="dot" aria-hidden="true"></span>
       Hiring PhD students &amp; postdocs &middot; AI Security / Safety
-      <span aria-hidden="true">&rarr;</span>
     </a>
-    <p class="expansion">Oracles &middot; Assurance &middot; Safety for Intelligent Systems</p>
-    <h1>Agents are the <span class="grad type">new software.</span></h1>
+    <h1>
+      <span>Building the <em>verification</em> and <em>reward</em> infrastructure</span>
+      <span class="dim">for autonomous software engineering agents</span>
+    </h1>
     <p class="lede">
-      Software used to be written line by line by people. Increasingly it is
-      written, and run, by AI agents. OASIS studies them as a new kind of
-      software: how they behave, how to build better ones, and how to know the
-      code they produce is correct.
+      Software is increasingly written, and run, by AI agents. OASIS builds
+      what it takes to trust them and to make them better: oracles for what an
+      agent really did, verifiers for the code it wrote, and
+      <strong>a checked verdict, not a guess</strong>, as the signal it is
+      rewarded on.
     </p>
     <p class="hero-cta">
       <a class="btn btn-primary" href="{{ '/research/' | relative_url }}">Explore our research <span aria-hidden="true">&rarr;</span></a>
-      <a class="btn" href="{{ '/join/' | relative_url }}">Join us</a>
+      <a class="btn" href="{{ '/publications/' | relative_url }}">Read the papers</a>
+      <span class="hero-aside">oracles &middot; assurance &middot; safety</span>
     </p>
+
+    <div class="panel" aria-label="The loop: an agent writes, an oracle specifies, a verifier checks, and the verdict becomes the reward.">
+      <div class="panel-bar">
+        <span class="chip">the loop &middot; agent &rarr; verifier &rarr; reward</span>
+        <span>{{ site.tagline | downcase }}</span>
+      </div>
+      <div class="panel-grid">
+        <div class="step">
+          <p class="step-name">Agent</p>
+          <p>writes the change</p>
+        </div>
+        <div class="step">
+          <p class="step-name">Oracle</p>
+          <p>states what it must do</p>
+        </div>
+        <div class="step is-on">
+          <p class="step-name">Verifier</p>
+          <p>checks what it does</p>
+        </div>
+        <div class="step is-next">
+          <p class="step-name">Reward</p>
+          <p>pays for what was proved</p>
+        </div>
+      </div>
+      <div class="panel-foot">
+        <span class="tag">Verdict</span>
+        <span>The verifier, not the model, has the final word, and its verdict is what the agent learns from.</span>
+      </div>
+    </div>
   </div>
 </section>
 
-<script>
-/* Types the second line of the headline once, on load. The full text is in
-   the markup, so without this script the headline is simply there. */
-(() => {
-  const el = document.querySelector(".type");
-  if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const text = el.textContent;
-  const typed = document.createElement("span");
-  const rest = document.createElement("span");
-  typed.className = "typed"; rest.className = "untyped";
-  typed.setAttribute("aria-hidden", "true"); rest.setAttribute("aria-hidden", "true");
-  rest.textContent = text;
-  el.setAttribute("aria-label", text);
-  el.textContent = ""; el.append(typed, rest);
-  let i = 0;
-  const tick = () => {
-    i += 1;
-    typed.textContent = text.slice(0, i);
-    rest.textContent = text.slice(i);
-    if (i < text.length) setTimeout(tick, 55 + Math.random() * 60);
-    else typed.classList.add("done");
-  };
-  setTimeout(tick, 650);
-})();
-</script>
-
 <section class="section section-alt">
-  <div class="wrap lead-row reveal">
-    <p class="side">Opening</p>
-    <div>
-      <p>
-        <strong>PhD / Postdoc opening: AI Security / Safety.</strong>
-        Backgrounds in trustworthy AI, software engineering or systems are all
-        welcome; formal verification experience is a plus.
-        <a href="{{ '/join/' | relative_url }}">How to apply &rarr;</a>
+  <div class="wrap reveal">
+    <p class="eyebrow">News</p>
+    <h2>Latest from the lab.</h2>
+    <div class="news-stack" style="margin-top:32px">
+      <p class="callout">
+        <span class="callout-label">Open position</span>
+        <span>
+          <strong>PhD / Postdoc opening: AI Security / Safety.</strong>
+          Backgrounds in trustworthy AI, software engineering or systems are all
+          welcome; formal verification experience is a plus.
+          <a href="{{ '/join/' | relative_url }}">How to apply &rarr;</a>
+        </span>
       </p>
-    </div>
-  </div>
-  <div class="wrap lead-row reveal" style="margin-top:2rem">
-    <p class="side">News</p>
-    <div>
       <ul class="news">
         {% for item in site.data.news limit: 5 %}
-        <li><span class="news-date">{{ item.date }}</span> {{ item.text }}</li>
+        <li><span class="news-date">{{ item.date }}</span> <span>{{ item.text }}</span></li>
         {% endfor %}
       </ul>
     </div>
@@ -76,29 +82,33 @@ title: Home
 
 <section class="section">
   <div class="wrap reveal">
-    <h2>Research</h2>
+    <p class="eyebrow">Research</p>
+    <h2>Agents are the new software.</h2>
+    <p class="section-lede">
+      We study them as a new kind of software: how they behave, how to build
+      better ones, and how to know the code they produce is correct.
+    </p>
     <div class="grid">
       {% for theme in site.data.research %}
       <article class="card">
         <span class="kicker">{{ theme.kicker }}</span>
-        <h3>{{ theme.title }}</h3>
-        <p class="small">{{ theme.blurb | strip_newlines | truncatewords: 30 }}</p>
+        <h3><a href="{{ '/research/' | relative_url }}#{{ theme.id }}">{{ theme.title }}</a></h3>
+        <p class="small">{{ theme.blurb | strip_newlines }}</p>
       </article>
       {% endfor %}
     </div>
-    <p style="margin-top:1.5rem">
-      <a href="{{ '/research/' | relative_url }}">More on each &rarr;</a> &middot;
+    <p class="section-more">
+      <a href="{{ '/research/' | relative_url }}">More on each &rarr;</a>
       <a href="{{ '/publications/' | relative_url }}">Selected publications &rarr;</a>
     </p>
   </div>
 </section>
 
-<section class="section">
+<section class="section section-alt">
   <div class="wrap reveal">
-    <h2>Projects</h2>
-    <p class="lede" style="margin-top:-.5rem;margin-bottom:1.6rem">
-      A claim is only as good as the thing that can check it.
-    </p>
+    <p class="eyebrow">Projects</p>
+    <h2>A claim is only as good as the thing that can check it.</h2>
+    <p class="section-lede">Open-source systems from the lab.</p>
     <div class="grid">
       {% for proj in site.data.projects %}
       <article class="card">
@@ -107,19 +117,6 @@ title: Home
         <p class="small">{{ proj.blurb }}</p>
       </article>
       {% endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="section section-alt">
-  <div class="wrap lead-row reveal">
-    <p class="side">Join us</p>
-    <div>
-      <p>
-        We are looking for motivated students to work on autonomous agents,
-        software engineering, formal methods and security.
-      </p>
-      <p><a href="{{ '/join/' | relative_url }}">Working with us &rarr;</a></p>
     </div>
   </div>
 </section>

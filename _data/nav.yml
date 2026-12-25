@@ -4,5 +4,6 @@
   url: /publications/
 - name: People
   url: /people/
-- name: Join
+- name: Join us
   url: /join/
+  cta: true

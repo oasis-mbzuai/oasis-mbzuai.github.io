@@ -3,9 +3,13 @@ short_name: OASIS
 full_name: Oracles, Assurance, and Safety for Intelligent Systems
 institution: Mohamed bin Zayed University of Artificial Intelligence
 tagline: Evidence, not mirages.
+slogan: >-
+  Building the verification and reward infrastructure for autonomous software
+  engineering agents
 description: >-
-  OASIS studies AI agents as a new kind of software: oracles for what they
-  really do, better coding agents, and verification of the code they write.
+  OASIS @ MBZUAI is building the verification and reward infrastructure for
+  autonomous software engineering agents: oracles for what agents really do,
+  better coding agents, and verification of the code they write.
 url: https://oasis-mbzuai.github.io
 baseurl: ""
 lang: en
