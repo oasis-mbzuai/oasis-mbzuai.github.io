@@ -198,15 +198,17 @@ def shipping_fee(total_cents: int) -&gt; int:
 <li>Checking runs your functions. Use it on code you trust.</li>
 </ul></div>
 <div id="start"><h2>Start</h2>
-<p>AnyProof is in private preview. The code is in a <a href="https://github.com/agentic-prover/anyproof-verifier">GitHub repository</a> that opens only for people with access; <a href="https://oasis-mbzuai.github.io/">write to the lab</a> to get it. From the AnyProof folder, install it and check one file:</p>
-<figure><pre>sh install.sh --quick
+<p>AnyProof is open source, <a href="https://github.com/agentic-prover/anyproof-verifier">on GitHub</a>. Get it, install it and check one file:</p>
+<figure><pre>git clone https://github.com/agentic-prover/anyproof-verifier
+cd anyproof-verifier
+sh install.sh --quick
 sh ap.sh check examples/price.py</pre></figure>
 <p style="margin-top:1rem">Then connect your agent:</p>
 <figure><pre>sh ap.sh setup                     # macOS
 sh install-linux.sh claude codex   # Linux</pre></figure>
 </div></div></section>
 </main>
-<footer><div class="in">AnyProof 0.9.17, Apache License 2.0. Private preview. The answers of AnyProof in the examples were produced when this page was built.</div></footer>
+<footer><div class="in">AnyProof 0.9.17, Apache License 2.0. The answers of AnyProof in the examples were produced when this page was built.</div></footer>
 <div id="tip" role="tooltip" hidden></div>
 <script>
 const tabs=[...document.querySelectorAll('[role=tab]')];
