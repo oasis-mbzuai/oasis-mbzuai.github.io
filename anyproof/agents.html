@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>With an agent | AnyProof</title>
+<meta name='description' content='Your agent writes the code and its contract. AnyProof checks one against the other: proved, proved within limits, tested, or failed.'><link rel='canonical' href='https://oasis-mbzuai.github.io/anyproof/agents.html'><meta property='og:title' content='AnyProof'><meta property='og:description' content='Your agent writes the code and its contract. AnyProof checks one against the other: proved, proved within limits, tested, or failed.'><meta property='og:url' content='https://oasis-mbzuai.github.io/anyproof/agents.html'><meta property='og:image' content='https://oasis-mbzuai.github.io/anyproof/demo.png'><meta name='twitter:card' content='summary_large_image'>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTIwIDEzMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiByb2xlPSJpbWciPjx0aXRsZT5BbnlQcm9vZiBpY29uPC90aXRsZT48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1LCA1KSI+PHBhdGggZD0iTSA2MCAxMCBMIDEwIDEyMCBMIDI2LjIgMTIwIEwgNjAgNTAgTCA5My44IDEyMCBMIDExMCAxMjAgWiIgZmlsbD0iIzFmMjkzNyIvPjxwYXRoIGQ9Ik0gMjggODAgTCA2MCAxMCBMIDgyIDU4IEwgNTAgOTUgWiBNIDQxLjIgODkgTCA2MCA1MCBMIDcwLjQgNzEuNSBMIDUwIDk1IFoiIGZpbGw9IiM5NGEzYjgiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjxwYXRoIGQ9Ik0gMjggODAgTCA1MCA5NSBMIDgyIDU4IiBzdHJva2U9IiMxMGI5ODEiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIvPjwvZz48L3N2Zz4=">
+<style>
+/* Paper, ink and one strong colour: emerald only for what is proved, light green for a proof within named limits, burgundy only for what fails, greys for the rest. */
+:root{color-scheme:light;--page:#f1f1ec;--dot:#d6d6ce;--trace:#d6d6cd;--card:#fff;--ink:#17181a;--soft:#55585e;--line:#d9d9d1;--edge:#17181a;--proved:#0b7a55;--part:#bfe5d3;--fails:#a3242f;--mid:#4a5361;--pale:#a4abb5;--open:#deded7;--link:#0b6a4b;--halo:#fff;--shadow:0 .35rem .8rem rgba(30,30,25,.2);
+--serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--sans:"Inter","Helvetica Neue",Helvetica,"Segoe UI",Arial,sans-serif}
+@media(prefers-color-scheme:dark){:root{--page:#17181b;--dot:#2c2e33;--trace:#2b2d32}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:1.0625rem/1.6 var(--sans);background:var(--page) radial-gradient(circle,var(--dot) 1.3px,transparent 1.6px) 0 0/22px 22px}
+.in{max-width:70rem;margin:0 auto;padding:0 1.5rem}
+/* text that lies on the page itself; cards stay paper in both modes */
+header,.top,section,footer{--on:#17181a;--on2:#55585e;--onlink:#0b6a4b;color:var(--on)}
+@media(prefers-color-scheme:dark){header,.top,section,footer{--on:#f3f2ec;--on2:#b4b5b3;--onlink:#5fd3a8}}
+section.dark{--on:#f3f2ec;--on2:#b4b5b3;--onlink:#5fd3a8;background:#17181b}
+.card,figure,.ink{color:var(--ink);--on:#17181a;--on2:#55585e;--onlink:#0b6a4b}
+header .in{display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:center;padding-top:1.25rem;padding-bottom:1.25rem}
+header b{margin-right:auto}.logo svg{display:block;height:2.75rem;width:auto}.logo .leg{fill:#1f2937}.logo .cap{fill:#94a3b8}.logo .tick{stroke:#10b981}.logo .name{fill:#141413}
+@media(prefers-color-scheme:dark){.logo .leg{fill:#e2e8f0}.logo .tick{stroke:#34d399}.logo .name{fill:#f5f5f5}}
+a{color:var(--onlink)}nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}nav a{text-decoration:none;font-weight:600;color:var(--on)}nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+h1,h2{font-family:var(--serif);font-weight:500;text-wrap:balance}
+h1{font-size:clamp(2.7rem,7vw,5rem);line-height:1;letter-spacing:-.035em;margin:0 0 1.25rem;max-width:15ch}
+h2{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.06;letter-spacing:-.028em;margin:0 0 1rem;max-width:24ch}
+h3{font-size:1.125rem;line-height:1.35;margin:0 0 .3rem}
+p{margin:0 0 1rem;max-width:66ch}.lead{font-size:1.2rem;color:var(--on2);max-width:52ch}
+section{padding:3.5rem 0}.top{padding:3rem 0 4.5rem}
+code,pre{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+pre{margin:0;padding:1rem 1.1rem;font-size:.86rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}pre em{font-style:normal;color:var(--link);font-weight:600}
+/* cut-out paper: ink outline, white border, soft shadow */
+.card,figure{background:var(--card);border:2px solid var(--edge);border-radius:12px;box-shadow:0 0 0 5px var(--halo),var(--shadow)}
+figure{margin:5px;overflow:hidden}figcaption{padding:.5rem 1.1rem;border-bottom:2px solid var(--edge);font:italic 1.1rem/1.3 var(--serif)}
+.card{padding:1.25rem 1.4rem}
+.w{display:inline-block;background:#fff;color:#17181a;border:2px solid #17181a;border-radius:9px;box-shadow:0 0 0 3px #fff,0 .25rem .5rem rgba(30,30,25,.22);padding:.1em .42em .16em;font-family:var(--serif);line-height:1.25;letter-spacing:-.01em}
+.w.part{background:var(--part)}.w.yes{background:var(--proved);color:#fff}.w.no{background:var(--fails);color:#fff}
+.words{display:flex;flex-wrap:wrap;gap:.6rem .5rem;margin:0;padding:0;list-style:none}
+/* the opening scene */
+.scene{display:grid;grid-template-columns:auto 4.5rem minmax(0,1fr);gap:1.25rem;align-items:center;margin:2.75rem 0 0}
+.scene .words{grid-column:1/-1;font-size:clamp(1.35rem,3.2vw,2.15rem)}
+.down{grid-column:1/-1;margin:-.35rem 0 -.6rem 5.5rem}.arrow{display:block;fill:none;stroke:var(--on);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.box{background:#17181b;border:2px solid #000;border-radius:14px;box-shadow:0 0 0 4px var(--halo),var(--shadow);padding:1.6rem 1.7rem}.box div{background:#fff;border-radius:9px;padding:.6rem 1rem}.box svg{display:block;height:3rem;width:auto}.box .logo .leg{fill:#1f2937}.box .logo .tick{stroke:#10b981}.box .logo .name{fill:#141413}
+.answers{display:grid;gap:1rem}.answers .card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.1rem 1.2rem;align-items:center;margin:0}.answers small{display:block;color:var(--soft);font-size:1rem;line-height:1.4}.answers .w{font-size:1.5rem;min-width:6.4rem;text-align:center}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,25rem);gap:2rem 3rem;align-items:center}.film{margin:5px}.film video{display:block;width:100%;aspect-ratio:1;background:#f1f1ec}.film figcaption{border:0;border-top:2px solid var(--edge)}
+.facts{display:flex;flex-wrap:wrap;gap:.2rem .45rem;align-items:baseline;color:var(--on2)}.facts b{font:800 1.5rem/1.2 var(--sans);letter-spacing:-.03em;color:var(--on)}.facts b+b,.facts b:nth-of-type(2),.facts span{margin-left:1rem}
+.go{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;margin:1.5rem 0 0}.btn{background:#17181b;color:#fff;text-decoration:none;font-weight:700;border:2px solid #17181b;border-radius:10px;padding:.55rem 1.4rem;box-shadow:0 0 0 3px var(--halo),var(--shadow)}.btn:hover{background:#33353b}
+/* the two new bugs */
+.found{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem 2.25rem;margin:2rem 0 1.5rem}.found .card{margin:5px}.found header{color:var(--ink);display:flex;gap:.8rem;align-items:center;margin-bottom:.75rem}.found header b{font:500 1.75rem/1.1 var(--serif);margin:0;letter-spacing:-.02em}.new{font:700 1rem/1 var(--sans);background:#17181b;color:#fff;border-radius:7px;padding:.35rem .6rem}
+.found dl{margin:1rem 0}.found dt{font-weight:400;color:var(--soft)}.found dd{font:500 1.3rem/1.35 var(--serif);color:var(--ink);margin:0 0 .7rem;overflow-wrap:anywhere}.found del,.found ins{text-decoration:none;border-radius:4px;padding:0 .12em}.found del{background:#f3dcde;color:var(--fails)}.found ins{background:#e4e6ea}.found .end{border-top:1px solid var(--line);padding-top:.8rem;margin:0;display:grid;gap:.35rem}.found .end code{font-size:.95em}
+.more{font:500 1.75rem/1.15 var(--serif);letter-spacing:-.02em;margin:3rem 0 .75rem}.means{font-size:1.2rem;margin-bottom:.35rem}pre .hit{display:block;background:#f3dcde;margin:0 -1.1rem;padding:0 1.1rem}
+/* numbered steps */
+.n{display:grid;place-items:center;width:3.1rem;height:3.1rem;border-radius:50%;background:#17181b;color:#fff;font:italic 800 1.35rem/1 var(--sans);box-shadow:0 0 0 4px var(--halo),var(--shadow);flex:none}
+.n.no{background:var(--fails)}.n.yes{background:var(--proved)}
+.story{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.75rem 2.25rem}
+.story li{display:flex;flex-direction:column}.story header{display:flex;gap:1rem;align-items:center;margin-bottom:1rem}.story h3{font:500 1.75rem/1.12 var(--serif);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.story .card{margin:5px;flex:1}.story .card p:last-child{margin:0}.story figure{flex:1}
+.story li>.card{display:flex;flex-direction:column;justify-content:space-between;gap:1rem}
+.pics{display:flex;gap:1.5rem;align-items:flex-start}.pics>div{flex:var(--t) 1 0;min-width:0}.pics svg{display:block;width:100%;height:auto;overflow:visible}.pics b{display:block;font:800 1.7rem/1.2 var(--sans);letter-spacing:-.03em}.pics .bad b{color:var(--fails)}.pics small{font-size:1rem;color:var(--soft)}
+.huge{font:800 clamp(3.2rem,8vw,5.2rem)/.95 var(--sans);letter-spacing:-.055em;color:var(--proved)}.huge i{font:italic 500 .62em/1 var(--serif);letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+/* one mark per kind of evidence, the same everywhere on the page */
+.m{display:inline-grid;place-items:center;width:1.25em;height:1.25em;border-radius:50%;margin-right:.45em;vertical-align:middle;margin-top:-.2em;background:var(--open);border:2px solid var(--pale);font:800 .8em/1 var(--sans);color:#fff}
+.m.proved{background:var(--proved);border-color:var(--proved)}.m.proved::before{content:"✓"}.m.fails{background:var(--fails);border-color:var(--fails)}.m.fails::before{content:"✕"}.m.bounded{background:var(--part);border-color:var(--proved)}.m.tested{background:var(--pale)}.m.guessed{background:#fff;border-color:var(--fails)}.m.searched{background:#fff;border-color:var(--mid)}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.5rem 0 1.5rem}
+[role=tab]{font:600 1rem/1.3 var(--sans);color:#17181a;background:#fff;border:2px solid #17181a;border-radius:10px;padding:.45rem 1rem;min-height:2.75rem;cursor:pointer;box-shadow:0 0 0 3px #fff,0 .25rem .5rem rgba(30,30,25,.2)}
+[role=tab]:hover{background:#ecece5}[role=tab][aria-selected=true]{background:#17181b;color:#fff}
+:focus-visible{outline:3px solid #2f6fde;outline-offset:4px}
+.pair{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.25rem;align-items:start}.cap{min-height:3.2em}
+.talk{list-style:none;margin:2.25rem 0 2rem;padding:0;display:grid;gap:1.6rem;max-width:56rem}
+.talk li{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.4rem 1.25rem;align-items:start}.talk li>b{font:500 1.35rem/1.35 var(--serif);letter-spacing:-.01em}.talk p{margin:0}
+.talk li.any figure{border-color:var(--mid)}.talk li.any.fails figure{border-color:var(--fails)}.talk li.any.proved figure{border-color:var(--proved)}
+.flow{list-style:none;margin:2.25rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem}
+.flow li{margin:5px}.flow .n{margin:-3rem 0 .7rem}.flow p{font-size:1rem;color:var(--soft);margin:0}.flow{padding-top:1.4rem}
+dl{margin:2rem 5px 0}.mean{display:grid;grid-template-columns:16rem minmax(0,1fr);gap:.25rem 1.5rem;padding:.85rem 0;border-top:1px solid var(--line)}.mean:first-child{border:0}
+dt{font-weight:700}dd{margin:0;color:var(--soft);max-width:66ch}
+.big{display:flex;flex-wrap:wrap;gap:1.5rem 3.5rem;margin:2rem 0 2.5rem}.big div{max-width:15.5rem}.big b{display:block;font:800 3.6rem/1 var(--sans);letter-spacing:-.05em;margin-bottom:.35rem}.big b i{font:italic 500 .7em/1 var(--serif);letter-spacing:-.02em}.big span{color:var(--on2)}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;padding:0;margin:0 0 1.25rem;font-size:1rem}
+.chart{margin:5px}.row{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:1rem;align-items:center;margin:.9rem 0}.lab{font:500 1.3rem/1.2 var(--serif)}.lab small{display:block;color:var(--soft);font:1rem/1.2 var(--sans)}
+.stack{display:flex;gap:3px}.seg{height:34px;border-radius:7px;min-width:9px;padding-left:.55rem;font-size:1rem;line-height:34px;font-weight:700;overflow:visible}
+.seg:empty{padding:0}.seg.proved{background:var(--proved);color:#fff}.seg.bounded{background:var(--part);color:#17181a}.seg.tested{background:var(--pale);color:#17181a}.seg.fails{background:var(--fails);color:#fff}.seg.open{background:var(--open);color:#17181a}
+#tip{position:fixed;pointer-events:none;background:#17181b;color:#fff;font-size:1rem;padding:.3rem .65rem;border-radius:8px;border:2px solid #fff;z-index:9;max-width:18rem}
+details{margin-top:1.25rem}details.fold{margin:2rem 5px 0}details.fold[open] summary{margin-bottom:1.25rem}details .pair{margin-top:1rem}summary{cursor:pointer;color:var(--onlink);font-weight:600}
+.wide{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:1rem}th,td{text-align:left;vertical-align:top;padding:.65rem .9rem .65rem 0;border-bottom:1px solid var(--line)}tbody tr:last-child>*{border-bottom:0}
+thead th{color:var(--soft);font-weight:600;border-bottom:2px solid var(--edge)}td i{font-style:normal;color:var(--soft)}tbody th[scope=row]{font-weight:600}
+.nums td{font-variant-numeric:tabular-nums}.sum th,.sum td{font-weight:700}.nums{min-width:34rem}
+.note{font-size:1rem;color:var(--on2)}
+.bugs{min-width:44rem}.bugs tbody th{font:500 1.35rem/1.25 var(--serif)!important;width:9.5rem}.bugs small{display:block;font:1rem/1.4 var(--sans);color:var(--soft)}.bugs td:nth-child(2){width:42%}
+.langs{font-size:1.35rem;margin:1.75rem 0 1rem}
+.find{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:end;margin:0 0 1rem}label{color:var(--soft)}
+input,select{display:block;font:inherit;color:#17181a;background:#fff;border:2px solid #17181a;border-radius:9px;padding:.5rem .7rem;min-height:2.75rem;margin-top:.2rem;max-width:100%}
+#tools th[scope=row]{width:9rem;font:500 1.2rem/1.35 var(--serif)}#tools td:nth-child(2){width:32%}#tools td:nth-child(3){width:20%}
+/* thin circuit lines, only on the dark part */
+.dark{position:relative;overflow:hidden}.dark .in{position:relative}.trace{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#303238;stroke-width:1.5}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem}ul.plain{margin:0;padding-left:1.1rem}ul.plain li{margin:.6rem 0;max-width:62ch}ul.plain li::marker{color:var(--on2)}
+footer{padding:2rem 0 3rem;color:var(--on2);font-size:1rem}
+@media(prefers-reduced-motion:no-preference){
+@keyframes drop{from{opacity:0;transform:translateY(-14px) rotate(-1.5deg)}}@keyframes draw{from{stroke-dashoffset:140}}
+.scene .w{animation:drop .4s calc(var(--i,0)*70ms) backwards cubic-bezier(.2,1.3,.5,1)}.scene .arrow path{stroke-dasharray:140;animation:draw .5s .65s backwards ease-out}.scene .box{animation:drop .45s .8s backwards}.scene .side path{animation-delay:1.15s}.scene .card{animation:drop .45s 1.4s backwards}.scene .card+.card{animation-delay:1.75s}.scene .card .w{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:60rem){.flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6rem 1.6rem}.pair,.two,.story,.hero,.found{grid-template-columns:minmax(0,1fr)}.film{max-width:26rem}}
+@media(max-width:48rem){.scene{grid-template-columns:minmax(0,1fr);justify-items:start}.scene .side{transform:rotate(90deg);margin:.2rem 0 .2rem 3.4rem}.answers{width:100%}.down{margin-left:3.4rem}}
+@media(max-width:40rem){.talk li{grid-template-columns:minmax(0,1fr)}section{padding:3.25rem 0}.flow,.mean,.row{grid-template-columns:minmax(0,1fr)}.row{gap:.3rem}.lab small{display:inline;margin-left:.6rem}.answers .card{grid-template-columns:minmax(0,1fr);justify-items:start;gap:.7rem}
+.card{padding:1.1rem}.bugs{min-width:0}.bugs thead{display:none}.bugs tr{display:block;padding:.9rem 0;border-bottom:1px solid var(--line)}.bugs tr:last-child{border:0}.bugs th,.bugs td{display:block;width:auto!important;border:0;padding:.15rem 0}.bugs td:nth-child(3)::before{content:"Before: "}.bugs td:nth-child(4)::before{content:"After: "}#tools thead{display:none}#tools tr:not([hidden]){display:block;padding:.75rem 0;border-bottom:1px solid var(--line)}#tools th,#tools td{display:block;width:auto!important;border:0;padding:.1rem 0}#tools td::before{content:attr(data-h) ": ";color:var(--soft)}}
+@media print{body{background:#fff}}
+/* the short page points to the others */
+.home{color:inherit;text-decoration:none;margin-right:auto}nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.4em}
+.next{margin:1.75rem 0 0;display:flex;flex-wrap:wrap;gap:.6rem 2rem}.next a{font-weight:600}.next a::after{content:"\00a0→"}
+.film video{border-radius:10px}h1.sub{font-size:clamp(2.3rem,5.4vw,3.8rem);line-height:1.04;max-width:20ch}div.fold{margin:2rem 5px 0}
+@media not all and (prefers-color-scheme:dark){
+:root{--page:#fff;--dot:#e6eaf0;--trace:#dfe5ec;--soft:#3f444d;--line:#e3e7ec;--proved:#00855a;--part:#b4f0d2;--fails:#d3233b;--mid:#3d5a80;--pale:#a5b8d0;--open:#e4e9f0;--link:#00734d;--shadow:0 .35rem .9rem rgba(25,45,80,.15)}
+header,.top,section:not(.dark),footer,.card,figure,.ink{--on2:#3f444d;--onlink:#00734d}
+.found del,pre .hit{background:#ffe1e5}.found ins{background:#dfeaff}[role=tab]:hover{background:#eef3f9}.film video{background:#fff}
+}</style>
+</head>
+<body>
+<header><div class="in"><a class="home" href="index.html"><b class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="10 10 402 135" role="img" aria-label="AnyProof"><path class="leg" d="M 65 15 L 15 125 L 31.2 125 L 65 55 L 98.8 125 L 115 125 Z M 65 15"/><path class="cap" fill-rule="evenodd" d="M 33 85 L 65 15 L 87 63 L 55 100 Z M 46.2 94 L 65 55 L 75.4 76.5 L 55 100 Z M 46.2 94"/><path class="tick" fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" transform="translate(5 5)" d="M 28 80 L 50 95 L 82 58"/><path class="name" d="M 122.4 86.7 L 130.4 86.7 L 130.4 92.4 L 130.6 92.5 C 131.9 90.4 133.5 88.7 135.6 87.5 C 137.7 86.3 140 85.7 142.5 85.7 C 146.7 85.7 150 86.8 152.4 89 C 154.8 91.1 156 94.4 156 98.7 L 156 125 L 147.6 125 L 147.6 100.9 C 147.5 97.9 146.9 95.8 145.7 94.4 C 144.5 93 142.6 92.4 140.1 92.4 C 138.7 92.4 137.4 92.6 136.3 93.1 C 135.1 93.7 134.2 94.4 133.4 95.3 C 132.6 96.2 132 97.3 131.5 98.5 C 131.1 99.7 130.9 101 130.9 102.4 L 130.9 125 L 122.4 125 Z M 158.7 86.7 L 167.9 86.7 L 177.9 115.3 L 178.1 115.3 L 187.8 86.7 L 196.6 86.7 L 181.7 127.1 C 181 128.8 180.3 130.5 179.7 132 C 179 133.6 178.2 135 177.2 136.2 C 176.3 137.4 175.1 138.4 173.6 139.1 C 172.2 139.8 170.4 140.2 168.2 140.2 C 166.2 140.2 164.2 140 162.3 139.7 L 162.3 132.6 C 163 132.7 163.7 132.8 164.3 133 C 165 133.1 165.6 133.1 166.3 133.1 C 167.3 133.1 168.1 133 168.8 132.8 C 169.4 132.5 169.9 132.2 170.4 131.7 C 170.8 131.2 171.1 130.7 171.4 130 C 171.7 129.4 172 128.7 172.2 127.8 L 173.2 124.9 Z M 200.5 72.2 L 223.8 72.2 C 227.6 72.2 230.6 72.7 233 73.8 C 235.4 74.9 237.2 76.2 238.5 77.9 C 239.8 79.5 240.6 81.3 241.1 83.2 C 241.6 85.1 241.8 86.9 241.8 88.5 C 241.8 90.1 241.6 91.9 241.1 93.8 C 240.6 95.7 239.8 97.5 238.5 99.1 C 237.2 100.7 235.4 102.1 233 103.1 C 230.6 104.2 227.6 104.7 223.8 104.7 L 209.8 104.7 L 209.8 125 L 200.5 125 Z M 209.8 97.2 L 223.3 97.2 C 224.3 97.2 225.4 97 226.5 96.7 C 227.6 96.4 228.6 96 229.5 95.3 C 230.4 94.6 231.1 93.7 231.7 92.6 C 232.3 91.5 232.5 90.1 232.5 88.4 C 232.5 86.7 232.3 85.3 231.8 84.2 C 231.3 83 230.6 82.1 229.8 81.4 C 229 80.8 228 80.3 226.9 80.1 C 225.8 79.8 224.7 79.7 223.4 79.7 L 209.8 79.7 Z M 246.7 86.7 L 254.6 86.7 L 254.6 94.1 L 254.8 94.1 C 255 93.1 255.5 92.1 256.2 91.1 C 256.9 90.1 257.8 89.2 258.8 88.4 C 259.8 87.6 260.9 86.9 262.1 86.4 C 263.4 86 264.6 85.7 265.9 85.7 C 266.9 85.7 267.6 85.7 268 85.8 C 268.3 85.8 268.7 85.9 269.1 85.9 L 269.1 94.1 C 268.5 94 267.9 93.9 267.3 93.8 C 266.7 93.7 266.1 93.7 265.5 93.7 C 264 93.7 262.7 94 261.4 94.6 C 260.2 95.1 259.1 96 258.2 97.1 C 257.2 98.2 256.5 99.5 255.9 101.2 C 255.4 102.8 255.1 104.7 255.1 106.8 L 255.1 125 L 246.7 125 Z M 286.9 126 C 283.9 126 281.2 125.5 278.8 124.5 C 276.4 123.5 274.3 122.1 272.7 120.3 C 271 118.6 269.8 116.4 268.9 114 C 268.1 111.5 267.6 108.8 267.6 105.8 C 267.6 102.9 268.1 100.2 268.9 97.8 C 269.8 95.3 271 93.2 272.7 91.4 C 274.3 89.6 276.4 88.2 278.8 87.2 C 281.2 86.2 283.9 85.7 286.9 85.7 C 290 85.7 292.7 86.2 295.1 87.2 C 297.5 88.2 299.5 89.6 301.2 91.4 C 302.8 93.2 304.1 95.3 305 97.8 C 305.8 100.2 306.3 102.9 306.3 105.8 C 306.3 108.8 305.8 111.5 305 114 C 304.1 116.4 302.8 118.6 301.2 120.3 C 299.5 122.1 297.5 123.5 295.1 124.5 C 292.7 125.5 290 126 286.9 126 Z M 286.9 119.4 C 288.8 119.4 290.4 119 291.8 118.2 C 293.2 117.4 294.3 116.4 295.2 115.1 C 296.1 113.8 296.8 112.4 297.2 110.8 C 297.6 109.2 297.8 107.5 297.8 105.8 C 297.8 104.2 297.6 102.6 297.2 100.9 C 296.8 99.3 296.1 97.9 295.2 96.6 C 294.3 95.4 293.2 94.3 291.8 93.6 C 290.4 92.8 288.8 92.4 286.9 92.4 C 285.1 92.4 283.4 92.8 282.1 93.6 C 280.7 94.3 279.5 95.4 278.7 96.6 C 277.8 97.9 277.1 99.3 276.7 100.9 C 276.3 102.6 276.1 104.2 276.1 105.8 C 276.1 107.5 276.3 109.2 276.7 110.8 C 277.1 112.4 277.8 113.8 278.7 115.1 C 279.5 116.4 280.7 117.4 282.1 118.2 C 283.4 119 285.1 119.4 286.9 119.4 Z M 328.8 126 C 325.8 126 323 125.5 320.6 124.5 C 318.3 123.5 316.2 122.1 314.6 120.3 C 312.9 118.6 311.7 116.4 310.8 114 C 309.9 111.5 309.5 108.8 309.5 105.8 C 309.5 102.9 309.9 100.2 310.8 97.8 C 311.7 95.3 312.9 93.2 314.6 91.4 C 316.2 89.6 318.3 88.2 320.6 87.2 C 323 86.2 325.8 85.7 328.8 85.7 C 331.9 85.7 334.6 86.2 337 87.2 C 339.4 88.2 341.4 89.6 343.1 91.4 C 344.7 93.2 346 95.3 346.8 97.8 C 347.7 100.2 348.1 102.9 348.1 105.8 C 348.1 108.8 347.7 111.5 346.8 114 C 346 116.4 344.7 118.6 343.1 120.3 C 341.4 122.1 339.4 123.5 337 124.5 C 334.6 125.5 331.9 126 328.8 126 Z M 328.8 119.4 C 330.7 119.4 332.3 119 333.7 118.2 C 335.1 117.4 336.2 116.4 337.1 115.1 C 338 113.8 338.7 112.4 339.1 110.8 C 339.5 109.2 339.7 107.5 339.7 105.8 C 339.7 104.2 339.5 102.6 339.1 100.9 C 338.7 99.3 338 97.9 337.1 96.6 C 336.2 95.4 335.1 94.3 333.7 93.6 C 332.3 92.8 330.7 92.4 328.8 92.4 C 326.9 92.4 325.3 92.8 323.9 93.6 C 322.6 94.3 321.4 95.4 320.5 96.6 C 319.6 97.9 319 99.3 318.6 100.9 C 318.2 102.6 317.9 104.2 317.9 105.8 C 317.9 107.5 318.2 109.2 318.6 110.8 C 319 112.4 319.6 113.8 320.5 115.1 C 321.4 116.4 322.6 117.4 323.9 118.2 C 325.3 119 326.9 119.4 328.8 119.4 Z M 349.4 86.7 L 355.7 86.7 L 355.7 83.6 C 355.7 81.1 356 79.2 356.6 77.7 C 357.2 76.2 358 75 358.9 74.2 C 359.9 73.4 361 72.8 362.3 72.6 C 363.6 72.3 364.9 72.2 366.3 72.2 C 369 72.2 371 72.3 372.2 72.7 L 372.2 79.3 C 371.6 79.1 371.1 79 370.4 78.9 C 369.8 78.9 369.1 78.8 368.3 78.8 C 367.1 78.8 366.2 79.1 365.3 79.6 C 364.5 80.2 364.1 81.2 364.1 82.8 L 364.1 86.7 L 371.3 86.7 L 371.3 93 L 364.1 93 L 364.1 125 L 355.7 125 L 355.7 93 L 349.4 93 Z M 118 52.9"/></svg></b></a><nav aria-label=Pages><a href='https://oasis-mbzuai.github.io/'>OASIS @ MBZUAI</a><a href='bugs.html'>Real bugs</a><a href='agents.html' aria-current=page>With an agent</a><a href='answers.html'>Answers</a><a href='results.html'>Results</a><a href='tools.html'>Languages and tools</a><a href='index.html#start'>Start</a></nav></div></header>
+<main>
+<section id="both"><div class="in">
+<h1 class=sub>Your agent writes the contract too</h1>
+<p>We gave Claude Code this request with AnyProof connected, and said nothing about contracts. It wrote the contract and the code together, and AnyProof proved that they match.</p>
+<ol class="talk"><li><b>You ask</b><p>Create shipping.py with a function that returns the shipping fee in cents for an order total in cents: 499 below 50 euros, free from 50 euros.</p></li><li><b>Claude Code</b><figure><figcaption>writes the contract, in green, and the code</figcaption><pre><em># requires: total_cents &gt;= 0</em>
+<em># ensures: total_cents &gt;= 5000 or result == 499</em>
+<em># ensures: total_cents &lt; 5000 or result == 0</em>
+def shipping_fee(total_cents: int) -&gt; int:
+    &quot;&quot;&quot;Return the shipping fee in cents for an order total in cents.&quot;&quot;&quot;
+    if total_cents &gt;= 5000:
+        return 0
+    return 499</pre></figure></li><li class='any proved'><b>AnyProof</b><figure><pre>shipping.py: 1 function: 1 proved on every path of the real code (traced execution)</pre></figure></li><li><b>Claude Code</b><p>The proof covers non-negative totals only. I added <code>total_cents &gt;= 0</code> as a stated precondition, which you didn&#x27;t ask for. The function doesn&#x27;t enforce it, so a negative total would return 499.</p></li></ol>
+<h3 class="more">All 16 sessions of that round</h3>
+<p>Eight small requests, fixed beforehand, each given to two models. Every session ended with a contract that the agent wrote; in 4 of them only after AnyProof asked for one.</p>
+<div class="big">
+<div><b>10</b><span>ended with a proof</span></div>
+<div><b>2</b><span>partly proved: some clauses could not be read</span></div>
+<div><b>3</b><span>tested only</span></div>
+<div><b>1</b><span>still failing, on a value that is not a number</span></div>
+</div>
+<p class="note">A contract can also be too weak. One for the page counter only says that the result is not negative, and that is all its proof means. Recorded on 29 December 2026.</p>
+</div></section>
+
+<section id="session"><div class="in">
+<h2>When the agent’s code is wrong</h2>
+<p>We gave Claude Code another request in an empty project with AnyProof connected. Its first version looks one letter ahead before it has checked that letter. AnyProof ran the function, found an input that crashes it, and the agent repaired the code.</p>
+<ol class="talk"><li><b>Request</b><p>Create roman.py with a function that turns a number into a Roman numeral and one that reads it back.</p></li><li><b>Claude Code</b><figure><figcaption>writes roman.py, and the marked line has a bug</figcaption><pre>    …
+    total = 0
+    for i, ch in enumerate(text):
+        if ch not in _VALUES:
+            raise ValueError(f&quot;invalid Roman numeral character: {ch!r}&quot;)
+        value = _VALUES[ch]
+        # A smaller value before a larger one is subtractive (IV, IX, ...).
+<span class=hit>        if i + 1 &lt; len(text) and value &lt; _VALUES[text[i + 1]]:</span>            total -= value
+        else:
+            total += value
+    …</pre></figure></li><li class='any fails'><b>AnyProof</b><figure><pre>roman.py:30 from_roman: FAILS (input reproduced)
+    with s=&quot;x0&quot;: KeyError: &#x27;0&#x27;</pre></figure></li><li><b>Claude Code</b><p>AnyProof reproduced a crash: <code>from_roman(&quot;x0&quot;)</code> raises <code>KeyError</code> because the next-character lookup runs before the validity check. I&#x27;ll validate every character first.</p></li><li><b>Claude Code</b><figure><figcaption>repairs roman.py</figcaption><pre>    for ch in text:
+        if ch not in _VALUES:
+            raise ValueError(f&quot;invalid Roman numeral character: {ch!r}&quot;)
+
+    total = 0
+    for i, ch in enumerate(text):
+        value = _VALUES[ch]</pre></figure></li></ol>
+<details><summary>Show the full code and answer</summary><div class=pair><figure><figcaption>roman.py, first version, without to_roman</figcaption><pre>def from_roman(s: str) -&gt; int:
+    &quot;&quot;&quot;Return the integer value of the Roman numeral s.
+
+    Accepts upper- or lower-case letters. Only canonical numerals are
+    accepted, so &quot;IIII&quot; and &quot;IC&quot; are rejected.
+
+    # raises ValueError: s is not a canonical Roman numeral for 1..3999
+    &quot;&quot;&quot;
+    if not isinstance(s, str):
+        raise TypeError(&quot;s must be a str&quot;)
+    text = s.upper()
+    if not text:
+        raise ValueError(&quot;empty string is not a Roman numeral&quot;)
+
+    total = 0
+    for i, ch in enumerate(text):
+        if ch not in _VALUES:
+            raise ValueError(f&quot;invalid Roman numeral character: {ch!r}&quot;)
+        value = _VALUES[ch]
+        # A smaller value before a larger one is subtractive (IV, IX, ...).
+        if i + 1 &lt; len(text) and value &lt; _VALUES[text[i + 1]]:
+            total -= value
+        else:
+            total += value
+
+    # Reject non-canonical forms by checking that the number round-trips.
+    if not 1 &lt;= total &lt;= 3999 or to_roman(total) != text:
+        raise ValueError(f&quot;not a valid Roman numeral: {s!r}&quot;)
+    return total</pre></figure><figure><figcaption>AnyProof’s whole answer</figcaption><pre>roman.py: 2 functions: 1 FAILS (input reproduced); 1 TESTED only, contract held on generated inputs (not a proof)
+  no &#x27;ensures:&#x27; line: to_roman. Only crashes were looked for. To have the result checked, write what the request promises about it directly above the function
+  roman.py:30 from_roman: FAILS (input reproduced)
+      with s=&quot;x0&quot;: KeyError: &#x27;0&#x27;</pre></figure></div></details>
+<p class="note" style="margin-top:1.25rem">Recorded on 28 December 2026 with Claude Haiku 5.5, shortened here. After the repair, 200 generated inputs ran without a crash: a test, not a proof. It comes from an earlier round of 58 sessions with small requests, and is the only one of them in which AnyProof found a bug in the agent’s code.</p>
+</div></section>
+
+<section><div class=in><p class=next style='margin:0'><a href='answers.html'>Answers</a></p></div></section></main>
+<footer><div class="in">AnyProof 0.9.17, Apache License 2.0. Private preview. The answers of AnyProof in the examples were produced when this page was built.</div></footer>
+<div id="tip" role="tooltip" hidden></div>
+<script>
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(i,focus){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;document.getElementById('p'+j).hidden=i!==j});if(focus)tabs[i].focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=ev=>{const d={ArrowRight:1,ArrowLeft:-1}[ev.key];if(d){ev.preventDefault();pick((i+d+tabs.length)%tabs.length,true)}}});
+const q=document.getElementById('q'),k=document.getElementById('k'),n=document.getElementById('n'),rows=[...document.querySelectorAll('#tools tbody tr')];
+function filter(){let c=0;for(const r of rows){r.hidden=(k.value&&r.dataset.k!==k.value)||!r.textContent.toLowerCase().includes(q.value.trim().toLowerCase());c+=!r.hidden}
+n.textContent=c?c+(c===1?' language':' languages'):'Nothing matches. Try another name.'}
+if(q){q.oninput=k.onchange=filter;filter()}
+const tip=document.getElementById('tip');
+document.querySelectorAll('.seg').forEach(s=>{const show=()=>{tip.textContent=s.dataset.tip;tip.hidden=false;const b=s.getBoundingClientRect(),w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,b.left+b.width/2-w/2))+'px';tip.style.top=(b.top-tip.offsetHeight-6)+'px'};
+s.setAttribute('role','img');s.setAttribute('aria-label',s.dataset.tip);s.onmouseenter=s.onfocus=show;s.onmouseleave=s.onblur=()=>tip.hidden=true});
+</script>
+</body>
+</html>

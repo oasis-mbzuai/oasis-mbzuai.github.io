@@ -1,5 +1,7 @@
 - name: Research
   url: /research/
+- name: AnyProof
+  url: /anyproof/
 - name: Publications
   url: /publications/
 - name: People

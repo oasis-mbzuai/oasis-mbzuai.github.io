@@ -22,6 +22,10 @@ bundle exec jekyll serve   # http://127.0.0.1:4000
 | `_data/publications.yml` | Selected publications, hand-maintained |
 | `assets/css/main.css` | All styling; light and dark palettes at the top |
 
+## The AnyProof page
+
+`anyproof/` holds finished pages, copied in from the AnyProof project. Do not edit them here.
+
 ## Deploying
 
 Create the `oasis-mbzuai` GitHub organisation (or user), push this repository as
@@ -30,7 +34,7 @@ main → /*. The site is then live at <https://oasis-mbzuai.github.io>.
 
 ## Social card
 
-`assets/img/og-card-v2.png` is the Open Graph image, referenced from
+`assets/img/og-card-v3.png` is the Open Graph image, referenced from
 `_layouts/default.html`. Slack and other unfurlers cache images by URL and
 ignore query strings, so **give the file a new name whenever you change it**
-(`-v3`, `-v4`, …) or shares will keep showing the old card indefinitely.
+(`-v4`, `-v5`, …) or shares will keep showing the old card indefinitely.

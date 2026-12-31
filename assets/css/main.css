@@ -1,27 +1,27 @@
-/* OASIS @ MBZUAI — paper, ink and one strong colour. Emerald marks what is
+/* OASIS @ MBZUAI — white, ink and one strong colour, the same as the AnyProof page. Emerald marks what is
    checked, burgundy what is not; everything else is ink and grey. Cards are
    cut-out paper: ink outline, white border, soft shadow. No external assets. */
 
 :root {
   color-scheme: light;
-  --page:   #f1f1ec;
-  --dot:    #d6d6ce;
+  --page:   #ffffff;
+  --dot:    #e6eaf0;
   --card:   #ffffff;
   --ink:    #17181a;
-  --soft:   #55585e;
-  --line:   #d9d9d1;
-  --proved: #0b7a55;
-  --part:   #bfe5d3;
-  --fails:  #a3242f;
-  --pale:   #a4abb5;
+  --soft:   #3f444d;
+  --line:   #e3e7ec;
+  --proved: #00855a;
+  --part:   #b4f0d2;
+  --fails:  #d3233b;
+  --pale:   #a5b8d0;
   --night:  #17181b;
   --halo:   #ffffff;
-  --shadow: 0 .35rem .8rem rgba(30, 30, 25, .2);
+  --shadow: 0 .35rem .9rem rgba(25, 45, 80, .15);
   /* text that lies on the page itself; cards stay paper in both modes */
   --on:     #17181a;
-  --on2:    #55585e;
-  --onlink: #0b6a4b;
-  --rule:   #d9d9d1;
+  --on2:    #3f444d;
+  --onlink: #00734d;
+  --rule:   #e3e7ec;
   --maxw:   70rem;
   --serif:  "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --sans:   "Inter", "Helvetica Neue", Helvetica, "Segoe UI", Arial, sans-serif;
@@ -46,7 +46,7 @@ body {
 }
 
 .card, figure, .note, ul.news {
-  --on: #17181a; --on2: #55585e; --onlink: #0b6a4b; --rule: #d9d9d1;
+  --on: #17181a; --on2: #3f444d; --onlink: #00734d; --rule: #e3e7ec;
   color: var(--on);
 }
 .dark, .site-foot { --on: #f3f2ec; --on2: #b4b5b3; --onlink: #5fd3a8; --rule: #33353b; color: var(--on); }
@@ -106,7 +106,7 @@ figure p { color: var(--soft); margin: 0; }
 /* a word on a paper tag; buttons are the same object */
 .w, .btn, .badge {
   display: inline-block; background: #fff; color: #17181a; border: 2px solid #17181a; border-radius: 9px;
-  box-shadow: 0 0 0 3px #fff, 0 .25rem .5rem rgba(30, 30, 25, .22);
+  box-shadow: 0 0 0 3px #fff, 0 .25rem .5rem rgba(25, 45, 80, .18);
 }
 .w { padding: .1em .42em .16em; font-family: var(--serif); line-height: 1.25; letter-spacing: -.01em; }
 .w.part { background: var(--part); }
@@ -117,11 +117,11 @@ figure p { color: var(--soft); margin: 0; }
   font: 600 1rem/1.3 var(--sans); border-radius: 10px; padding: .55rem 1.1rem; min-height: 2.75rem;
   text-decoration: none; cursor: pointer;
 }
-.btn:hover { background: #ecece5; }
+.btn:hover { background: #eef3f9; }
 .btn-primary { background: #17181b; color: #fff; }
 .btn-primary:hover { background: #33353b; }
 .dark .btn-primary { background: var(--proved); }
-.dark .btn-primary:hover { background: #0d8f64; }
+.dark .btn-primary:hover { background: #009a69; }
 
 .badge {
   font: 700 .72rem/1.2 var(--sans); letter-spacing: .04em; text-transform: uppercase;
@@ -210,7 +210,7 @@ ol.pubs li:first-child { border-top: 0; }
 .filters { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0 0 2rem; }
 .filters button {
   font: 600 1rem/1.3 var(--sans); color: #17181a; background: #fff; border: 2px solid #17181a; border-radius: 10px;
-  padding: .45rem 1rem; min-height: 2.75rem; cursor: pointer; box-shadow: 0 0 0 3px #fff, 0 .25rem .5rem rgba(30, 30, 25, .2);
+  padding: .45rem 1rem; min-height: 2.75rem; cursor: pointer; box-shadow: 0 0 0 3px #fff, 0 .25rem .5rem rgba(25, 45, 80, .16);
 }
 .filters button[aria-pressed="true"] { background: #17181b; color: #fff; }
 

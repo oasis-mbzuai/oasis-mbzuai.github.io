@@ -1,3 +1,12 @@
+- name: AnyProof
+  lang: 33 languages
+  url: /anyproof/
+  blurb: >-
+    Checks what coding agents write. The agent states its intent as a contract
+    above the function, and AnyProof answers with a proof, a proof within named
+    limits, a test, or an input that breaks the contract. Works with Claude Code
+    and Codex.
+
 - name: AProver
   lang: Python
   url: https://github.com/agentic-prover/aprover
